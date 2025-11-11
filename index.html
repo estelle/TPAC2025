@@ -1,0 +1,495 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+<meta charset="utf-8" />
+<title>Five slidedecks in one</title>
+<!--
+Made by: Estelle Weyl
+Copyright: 2025,  CC-SA-NC-BY - Creative Commons Attribution-NonCommercial-ShareAlike
+-->
+<style>
+body {
+  font-family: "Raleway", "Open sans", "Trebuchet MS", Arial, Helvetica, sans-serif, "Droid Sans";
+  padding: 0;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  left: 0px;
+  top: 0px;
+  background: var(--bgColor);
+  color: var(--textColor);
+}
+
+#presentation {
+  position: absolute;
+  height: 100%;
+  width: 100%;
+  left: 0px;
+  top: 0px;
+  display: block;
+  overflow: hidden;
+}
+
+article {
+  overflow: hidden;
+  margin: 0;
+  width: 100vw;
+  height: calc(100vh - 20px - 2rem);
+  left: 0;
+  top: 0;
+  transition: 1s ease-in-out;
+  background-color: var(--bgColor);
+}
+
+
+
+/* Content */
+
+header {
+  font-weight: normal;
+  text-shadow: rgba(0, 0, 0, 0.2) 0 2px 5px;
+  font-size: 2rem;
+}
+h1 {
+  font-size:1.8rem;
+  margin-bottom: 0px;
+  color: var(--hiliteColor);
+  text-align: center; 
+  margin-bottom: 1em;
+}
+article a {
+  font-size: 1rem; 
+  color: var(--tertiaryColor); 
+  text-decoration: underline;
+}
+h2 {
+  font-size: 1.6rem;
+}
+h1:first-child {
+  margin-top: 0;
+}
+h3 {
+  font-size: 1.4rem
+}
+h4, p, li {
+  font-size: 1.2rem
+}
+
+article a {
+  color: var(--hiliteColor);
+  display: inline-block;
+  text-decoration: none;
+  line-height: 110%;
+}
+article a:hover {
+  text-decoration: underline;
+}
+pre, style {
+  text-align: left;
+  padding: 10px;
+  border-radius: 8px;
+  line-height: 1.4;
+  tab-size: 2;
+  outline-color: var(--tertiaryColor);
+}
+.content,
+.content input, 
+button {
+  font-size: 2rem;
+}
+article:first-child header {
+  font-size: 2.5rem;
+}
+ul {
+  margin: 0;
+}
+li {
+    margin-bottom: 10px;
+}
+p, pre code, .largeStyle {
+  font-size: 1.75rem;
+}
+
+
+/* styleblocks */
+[contenteditable] {
+  user-modify: plaintext-only;
+  -webkit-user-modify: read-write-plaintext-only;
+}
+.editme {
+  color: var(--textColor);
+  white-space: pre;
+  display: block;
+  margin: 20px;
+  font-family: monospace;
+  max-height: 80vh;
+  overflow: scroll;
+}
+</style>
+</head>
+
+<body>
+  <div id="presentation">
+   <div id="slides">
+
+
+<input type="radio" name="slidedeck" checked id="page01">
+<label for="page01"><span>Label text</span></label>
+<article popover id="article01">
+  <header>
+    <h1>Page 1</h1>
+  </header>
+  <figure>
+    This is the content
+  </figure>
+</article>
+<a href="#article01"><span>Accessible name</span></a>
+<button popovertarget="article01"><span>Link text</span></button>
+
+
+
+
+<input type="radio" name="slidedeck" id="page02">
+<label for="page02"><span>Label text</span></label>
+<article popover id="article02">
+  <header>
+    <h1>Page 2</h1>
+  </header>
+  <figure>
+    This is the content
+  </figure>
+</article>
+<a href="#article02"><span>Accessible name</span></a>
+<button popovertarget="article02"><span>Link text</span></button>
+
+
+
+
+<input type="radio" name="slidedeck" id="page03">
+<label for="page03"><span>Label text</span></label>
+<article popover id="article03">
+  <header>
+    <h1>Page 3</h1>
+  </header>
+  <figure>
+    This is the content
+  </figure>
+</article>
+<a href="#article03"><span>Accessible name</span></a>
+<button popovertarget="article03"><span>Link text</span></button>
+
+
+
+
+<input type="radio" name="slidedeck" id="page04">
+<label for="page04"><span>Label text</span></label>
+<article popover id="article04">
+  <header>
+    <h1>Page 4</h1>
+  </header>
+  <figure>
+<pre>&lt;input type="radio" name="slidedeck" id="pageXX">
+&lt;label for="inputID">&lt;span>Label text&lt;/span>&lt;/label>
+&lt;article popover id="articleXX">
+  &lt;header>
+    &lt;h1>Page XX&lt;/h1>
+  &lt;/header>
+  &lt;figure>
+    This is the content
+  &lt;/figure>
+&lt;/article>
+&lt;a href="#articleXX">&lt;span>Accessible name&lt;/span>&lt;/a>
+&lt;button popovertarget="articleXX">&lt;span>Link text&lt;/span>&lt;/button>
+</pre>
+  </figure>
+</article>
+<a href="#article04"><span>Accessible name</span></a>
+<button popovertarget="article04"><span>Link text</span></button>
+
+
+
+<input type="radio" name="slidedeck" id="page05">
+<label for="page05"><span>CSS custom properties</span></label>
+<article popover id="article05">
+  <header>
+    <h1>CSS custom properties</h1>
+  </header>
+  <figure>
+<style contenteditable class="editme">:root {
+  --textColor: #090057;
+  --bgColor: #fffffd;
+  --hiliteColor: #9900a1;
+  --tertiaryColor: #cd72aa;
+  --fourthColor: #e69b55;
+  --secondaryColor: #ffc600;
+  --globalShadow: rgb(0 0 0 / 0.3)  0 0 2px 1px;
+  --showHashTag: false;
+}</style>
+  </figure>
+</article>
+<a href="#article05"><span>CSS custom properties</span></a>
+<button popovertarget="article05"><span>CSS custom properties</span></button>
+
+
+
+<input type="radio" name="slidedeck" id="page06">
+<label for="page06"><span>Controlled by the :checked state</span></label>
+<article popover id="article06">
+  <header>
+    <h1>Controlled by the :checked state</h1>
+  </header>
+  <figure><style contenteditable class="editme">
+#slides {
+    button,
+    a {
+        display: none;
+    }
+    [popover] {
+        display: block;
+    }
+
+    article {
+        transform: translate(100%, 0) scale(0.1) rotate(180deg);
+    }
+
+    /* current slide */
+    input:checked + label + article {
+        transform: none;
+    }
+
+    /* next slide */
+    input:checked + label + article + 
+    input:not(:checked) + label + .slide {
+        transform: translate(45%, -50%) scale(0.2) rotate(-90deg);
+    }
+
+
+    /* create the back button out of a label */
+    input:checked + label:after {
+    content: '« back';
+    position:absolute; 
+    bottom: 20px; left: 20px;
+    width: 5em;
+    transform: translatez(0);
+    z-index: 5000;
+    cursor: pointer;
+    }
+
+
+/* create the next button out of a checkbox */
+
+    input:checked + 
+    label + article + a + button + input:not(:checked) {
+    visibility: visible;
+    position:absolute; 
+    bottom: 20px; right: 20px;
+    cursor: pointer;
+    appearance: none;
+    border: none;
+    font-size: 1rem;
+    width: 5em;
+    }
+
+input:checked + label + article + a + button + input:not(:checked)::after {
+    content: 'next »';
+    padding: 0 8px 4px;
+    color: var(--bgColor);
+    border-radius: 4px;
+    background-color: var(--hiliteColor);
+    line-height: 2;
+    box-shadow: var(--globalShadow);
+  }
+
+
+
+/* show all the inputs in a group */
+input + label::after {
+  content: "";
+  display: block;
+}
+article {
+  position: absolute;
+}
+}
+  </style>
+  </figure>
+</article>
+<a href="#article06"><span>Controlled by the :checked state</span></a>
+<button popovertarget="article06"><span>Controlled by the :checked state</span></button>
+
+
+
+<input type="radio" name="slidedeck" id="page07">
+<label for="page07"><span>Label text</span></label>
+<article popover id="article07">
+  <header>
+    <h1>Page 7</h1>
+  </header>
+  <figure>
+    This is the content
+  </figure>
+</article>
+<a href="#article07"><span>Accessible name</span></a>
+<button popovertarget="article07"><span>Link text</span></button>
+
+
+
+
+<input type="radio" name="slidedeck" id="page08">
+<label for="page08"><span>Label text</span></label>
+<article popover id="article08">
+  <header>
+    <h1>Page 8</h1>
+  </header>
+  <figure>
+    This is the content
+  </figure>
+</article>
+<a href="#article08"><span>Accessible name</span></a>
+<button popovertarget="article08"><span>Link text</span></button>
+
+
+
+<input type="radio" name="slidedeck" id="page09">
+<label for="page09"><span>Label text</span></label>
+<article popover id="article09">
+  <header>
+    <h1>Page 9</h1>
+  </header>
+  <figure>
+<style contenteditable class="editme">
+/* deck is a wide-gap flex row with scroll-snap */
+ X#slides {
+  width: 100vw;
+  height: 80vh;
+  padding: 20px;
+  display: flex;
+  gap: 10vw;
+  overflow-x: scroll;
+  scroll-snap-type: x mandatory;
+    button, a, input, label {
+        display: none;
+    }
+     [popover] {
+        display: block;
+    }
+
+    /* slides snap to center */
+    article {
+    flex: 0 0 100%;
+    scroll-snap-align: center;
+    position: relative;
+    }
+}
+</style>
+  </figure>
+</article>
+<a href="#article09"><span>Accessible name</span></a>
+<button popovertarget="article09"><span>Link text</span></button>
+
+
+
+
+
+<input type="checkbox" id="page10">
+<label for="page10"><span>Add an animation to the timeline</span></label>
+<article popover id="article10">
+  <header>
+    <h1>Add an animation to the timeline</h1>
+  </header>
+  <figure>
+<style contenteditable class="editme largeStyle">
+body article {
+  animation: identifier 1ms linear;
+  animation-timeline: view(inline);
+  animation-name: none; /* comment this out */
+}
+
+@keyframes identifier {
+    from {
+        scale: 0;
+    }
+    50% {
+        scale: 1;
+    }
+    to {
+        scale: 0;
+    }
+}
+</style>
+  </figure>
+</article>
+<a href="#article10" checked><span>Add an animation to the timeline</span></a>
+<button popovertarget="article10"><span>Add an animation to the timeline</span></button>
+
+
+<input type="radio" name="slidedeck" id="page11">
+<label for="page11"><span>CSS Carousel</span></label>
+<article popover id="article11">
+  <header>
+    <h1>CSS Carousel</h1>
+  </header>
+  <figure>
+<style contenteditable class="editme">/* add scroll buttons and markers */
+X#slides {
+  scroll-marker-group: before;
+
+ &::scroll-button(*) {
+  border: 0;
+  font-size: 2rem;
+  background: none;
+  color: var(--hiliteColor);
+  opacity: 0.7;
+  cursor: pointer;
+  position: relative;
+  top: -1em;
+}
+&::scroll-button(left) {
+  content: '◄';
+  float: left;
+}
+&::scroll-button(right) {
+  content: '►';
+  float: right;
+}
+&::scroll-button(*):hover,
+&::scroll-button(*):focus {
+  opacity: 1;
+}
+&::scroll-button(*):active {
+  translate: 1px 1px;
+}
+&::scroll-button(*):disabled {
+  opacity: 0.2;
+  cursor: unset;
+}
+article::scroll-marker {
+  content: "";
+  border: 1px solid var(--hiliteColor);
+  height: 1rem;
+  width: 1rem;
+  border-radius: 50%;
+  display: inline-block;
+}
+article::scroll-marker:focus,
+article::scroll-marker:active {
+  background-color: var(--hiliteColor);
+}
+/* marker group */
+::scroll-marker-group {
+  display: flex;
+  gap: 0.4em;
+  place-content: center;
+  width: 100%;
+}
+}
+  </figure>
+</article>
+<a href="#article11"><span>CSS Carousel</span></a>
+<button popovertarget="article11"><span>CSS Carousel</span></button>
+
+
+
+</div>
+</div>
+</body>
