@@ -90,6 +90,7 @@ pre, style {
   border-radius: 8px;
   line-height: 1.4;
   tab-size: 2;
+  font-size: 1.5em;
   outline-color: var(--tertiaryColor);
 }
 .content,
@@ -320,17 +321,91 @@ article {
 
 
 <input type="radio" name="slidedeck" id="page07">
-<label for="page07"><span>Label text</span></label>
+<label for="page07"><span>Controlled by ::target</span></label>
 <article popover id="article07">
   <header>
-    <h1>Page 7</h1>
+    <h1>Controlled by ::target</h1>
   </header>
   <figure>
-    This is the content
+<style class="editme" contenteditable="">
+X#slides {
+    button,
+    input, label {
+        display: none;
+    }
+    [popover] {
+        display: block;
+    }
+article {
+  position: absolute; top: 0; left: 0;
+  width:100vw; height: 100vh;
+  transition: none;
+}
+/* all but current slide */
+article:not(:target) {
+  transform: translate(100%, 0) scale(0.1) rotate(180deg);
+}
+
+/* page load or current target */
+:not(:has(article:target)) article:first-of-type,
+ article:target {
+  transform: translate(0, 0) scale(1) rotate(0deg);
+  }
+
+/* next */
+:not(:has(article:target)) article:first-of-type + a + + input + label + article,
+ article:target + a + + input + label + article{
+     transform: translate(45%, -50%) scale(0.2) rotate(-90deg);
+  }
+
+/* link after all articles */
+article ~ a::before {
+  content: '<< back';
+  position:absolute; bottom: 20px; left: 20px;
+  width: 5em;
+  transform: translatez(0);
+  z-index: 5000;
+  cursor: pointer;
+
+}
+/* except the current one */
+article:target ~ a::before {
+  display: none;
+}
+
+/* hide text and all links */
+& > a span,
+article:target ~ a {display: none;}
+
+/* make just one next visible */
+article:first-of-type + a + button + input + label + article + a,
+article:target + a + button + input + label + article + a {
+  display: block;
+  position:absolute; bottom: 20px; right: 20px;
+  cursor: pointer;
+}
+article:target + a + button + input + label + article + a::before {
+    display: none;
+  }
+article:target + a + button + input + label + article + a::after {
+    content: 'next »';
+    padding: 0 8px 4px;
+    color: var(--bgColor);
+    border-radius: 4px;
+    background-color: var(--hiliteColor);
+    box-shadow: var(--globalShadow);
+  }
+
+}
+
+
+
+
+</style>
   </figure>
 </article>
-<a href="#article07"><span>Accessible name</span></a>
-<button popovertarget="article07"><span>Link text</span></button>
+<a href="#article07"><span>Controlled by ::target</span></a>
+<button popovertarget="article07"><span>Controlled by ::target</span></button>
 
 
 
